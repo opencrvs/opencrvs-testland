@@ -189,8 +189,8 @@ export async function onMosipBirthRegisterHandler(
     )
     const informantPsut = getInformantPsut(declaration, birthInformantSection)
 
-    // @TODO: Check whether this might crash country-config if MOSIP doesn't respond
-    mosipInteropClient.register({
+    await mosipInteropClient.register({
+      eventId: event.id,
       trackingId: event.trackingId,
       requestFields: {
         birthCertificateNumber: registrationNumber,
@@ -260,8 +260,8 @@ export async function onMosipDeathRegisterHandler(
         : 'informant'
     const informantPsut = getInformantPsut(declaration, deathInformantSection)
 
-    // @TODO: Check whether this might crash country-config if MOSIP doesn't respond
-    mosipInteropClient.register({
+    await mosipInteropClient.register({
+      eventId: event.id,
       trackingId: event.trackingId,
       requestFields: {
         deathCertificateNumber: registrationNumber,
